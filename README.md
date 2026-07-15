@@ -22,29 +22,27 @@ Analysis of a Portuguese bank's telemarketing campaign for term deposit subscrip
 
 **Age distribution** — the customer base skews toward working-age adults, with a strong concentration between 30–40 years old and a long tail into retirement age.
 
-![Age Distribution](images/age_distribution.png)
+
 
 **Job distribution** — administrative, blue-collar, and technician roles make up the bulk of contacts, while retirees and students are smaller but (as later analysis shows) disproportionately valuable segments.
 
-![Job Distribution](images/job_distribution.png)
+
 
 ## 3. Economic Context & Deposit Trends
 
 Consumer Price Index (CPI) at the time of contact shows a modest but consistent relationship with subscription outcomes — customers contacted during periods of slightly lower CPI were marginally more likely to subscribe (avg. 93.35 vs. 93.60 for non-subscribers).
 
-![CPI by Deposit Subscription](images/cpi_by_deposit_bar.png)
-![CPI Distribution by Deposit Subscription](images/cpi_by_deposit_box.png)
+
 
 ## 4. Campaign Effectiveness
 
 **Number of contacts:** Subscribers were, on average, contacted *fewer* times during the campaign than non-subscribers — repeated cold-calling doesn't help, and likely hurts conversion.
 
-![Contacts vs Deposit Subscription](images/campaign_by_deposit.png)
-![Campaign Contact Distribution](images/campaign_histogram.png)
+
 
 **Contact channel:** Most customers were reached via **cellular** (26,144) rather than **telephone** (15,044).
 
-![Contact Method Distribution](images/contact_method_dist.png)
+
 
 This channel choice matters a lot — cellular outreach converts **nearly 3x better** than landline calls:
 
@@ -53,22 +51,21 @@ This channel choice matters a lot — cellular outreach converts **nearly 3x bet
 | Cellular | **14.74%** |
 | Telephone | 5.23% |
 
-![Subscription Rate by Contact Method](images/subscription_by_contact.png)
-![Subscription Rate by Contact Method (Stacked)](images/subscription_by_contact_stacked.png)
+
 
 **Call duration:** One of the strongest behavioral signals in the data — successful subscribers consistently had **longer calls** than those who declined, suggesting engagement during the call itself is a leading indicator of interest.
 
-![Call Duration vs Subscription](images/duration_by_subscription.png)
+
 
 **Prior campaign outcome:** If a customer said "yes" in a previous campaign, they're dramatically more likely to say "yes" again — a **65.1% subscription rate** for past successes, vs. 14.2% for past failures and 8.8% for customers never previously contacted.
 
-![Subscription Rate by Previous Outcome](images/subscription_by_poutcome.png)
+
 
 ## 5. Correlation Analysis
 
 The macroeconomic indicators are highly inter-correlated (`emp.var.rate`, `euribor3m`, and `nr.employed` move together, correlations of 0.9+), which makes sense — they all track the broader economic cycle. `previous` (number of prior contacts) is negatively correlated with `pdays` and with the macro indicators, reflecting how campaign timing shifted across the observation window.
 
-![Correlation Heatmap](images/correlation_heatmap.png)
+
 
 ## 6. Predictive Model — Logistic Regression
 
@@ -86,12 +83,11 @@ Categorical features were label-encoded, numeric features standardized, and the 
 
 The model is strong at ranking customers by likelihood to subscribe (AUC 0.94), and precise when it does predict "yes" (70%). Recall is the weak point — it misses over half of actual subscribers — a direct consequence of the ~11% class imbalance. In a real deployment, adjusting the decision threshold or using class weighting would trade some precision for materially better recall.
 
-![Confusion Matrix](images/confusion_matrix.png)
-![ROC Curve](images/roc_curve.png)
+
 
 ### What drives the prediction?
 
-![Feature Importance](images/feature_importance.png)
+
 
 Top positive predictors: **call duration**, **euribor3m** (interest rate environment), and **CPI**.
 Top negative predictors: **emp.var.rate** and **nr.employed** — when employment is strong and rates are rising, customers are less inclined to lock money into a term deposit (opportunity cost of other options).
